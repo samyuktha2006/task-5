@@ -1,0 +1,137 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Book Haven</title>
+
+  <!-- Google Font (friendly, legible) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <a class="logo" href="#home">The Book Haven</a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#arrivals">New Arrivals</a>
+      <a href="#bestsellers">Bestsellers</a>
+      <a href="#categories">Categories</a>
+      <a href="#reviews">Reviews</a>
+      <a href="login.html" class="login-link" aria-label="Go to login page">Login</a>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="icon-btn cart-btn" id="openCart" aria-label="Open cart">🛒 <span id="cart-count">0</span></button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <h1>Discover the Magic of Reading</h1>
+      <p>Your cozy corner for stories, wisdom, and wonder.</p>
+      <a class="btn" href="#arrivals">Shop New Arrivals</a>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section id="arrivals" class="section">
+    <div class="section-head">
+      <h2>New Arrivals</h2>
+      <p>Fresh picks we’re loving right now.</p>
+    </div>
+    <div class="grid" id="arrivalsGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- Bestsellers -->
+  <section id="bestsellers" class="section alt">
+    <div class="section-head">
+      <h2>Bestsellers</h2>
+      <p>Readers’ favorites—can’t go wrong with these.</p>
+    </div>
+    <div class="grid" id="bestsellersGrid"><!-- injected by JS --></div>
+  </section>
+
+  <!-- Featured Author -->
+  <section id="featured" class="section">
+    <div class="featured">
+      <div class="featured-text">
+        <h3>Featured Author: Paulo Coelho</h3>
+        <p>Brazilian lyricist and novelist known for <em>The Alchemist</em>,
+           a timeless tale about destiny and following one’s dreams.</p>
+        <a class="btn ghost" href="#arrivals">Explore his books</a>
+      </div>
+      <img alt="The Alchemist book cover" loading="lazy"
+        src="https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg">
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="section alt">
+    <div class="section-head">
+      <h2>Browse by Category</h2>
+    </div>
+    <div class="category-grid">
+      <a class="category-card" data-filter="fiction">
+        <span>Fiction</span>
+      </a>
+      <a class="category-card" data-filter="self-help">
+        <span>Self-Help</span>
+      </a>
+      <a class="category-card" data-filter="business">
+        <span>Business</span>
+      </a>
+      <a class="category-card" data-filter="spirituality">
+        <span>Spirituality</span>
+      </a>
+      <a class="category-card" data-filter="science">
+        <span>Science</span>
+      </a>
+      <button class="btn tiny clear-filter" id="clearFilter" hidden>Clear filter</button>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="section">
+    <div class="section-head">
+      <h2>Client Reviews</h2>
+    </div>
+
+    <form id="reviewForm" class="card review-form" autocomplete="off">
+      <label>
+        <span>Your Name</span>
+        <input id="reviewName" type="text" required />
+      </label>
+      <label>
+        <span>Your Review</span>
+        <textarea id="reviewText" rows="4" required></textarea>
+      </label>
+      <button class="btn" type="submit">Submit Review</button>
+    </form>
+
+    <div id="reviewList" class="review-list"><!-- injected --></div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"><!-- injected --></div>
+    <div class="cart-foot">
+      <div class="total">Total: $<span id="cartTotal">0.00</span></div>
+      <a class="btn full" href="login.html">Checkout</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> The Book Haven — Happy reading!</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
